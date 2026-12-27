@@ -1,0 +1,18 @@
+[package]
+name = "town-sim"
+version = "0.1.0"
+edition = "2024"
+description = "A town economy that runs on its own, and votes on whether to keep you"
+license = "MIT"
+publish = false
+
+[dependencies]
+macroquad = { version = "=0.4.14", default-features = false }
+
+[profile.dev]
+# The viewer is unusable unoptimized; keep debug builds reasonably fast.
+opt-level = 1
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
